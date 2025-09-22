@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FCM Transport Services</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+        <link rel="icon" type="image/png" href="Photos/Logo.png" />
+
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Ubuntu, Cantarell, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji"; }
+
+        /* Simple fade/slide animations */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in-up { animation: fadeInUp 700ms ease-out both; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .animate-fade-in { animation: fadeIn 700ms ease-out both; }
+
+        /* Hide scrollbars on Spline container (optional) */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 antialiased">
+    <!-- Header / Nav -->
+    <header id="siteHeader" class="fixed top-0 inset-x-0 z-50 bg-transparent transition-all">
+        <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="#home" class="flex items-center gap-2">
+                    <img src="Photos/Logo.png" alt="FCM Transport logo" class="h-8 w-8 rounded-md object-contain" />
+                    <span id="brandText" class="text-white font-semibold">FCM Transport</span>
+                </a>
+                <div class="hidden md:flex items-center gap-2 text-sm font-medium">
+                    <a href="#home" class="nav-link px-3 py-2 rounded-full text-white/90 hover:text-white hover:bg-white/10 transition">Home</a>
+                    <a href="#about" class="nav-link px-3 py-2 rounded-full text-white/90 hover:text-white hover:bg-white/10 transition">About</a>
+                    <a href="#trivia" class="nav-link px-3 py-2 rounded-full text-white/90 hover:text-white hover:bg-white/10 transition">Trivia</a>
+                    <a href="#download" class="nav-link px-3 py-2 rounded-full text-white/90 hover:text-white hover:bg-white/10 transition">Download</a>
+                    <a href="#contact" class="nav-link px-3 py-2 rounded-full text-white/90 hover:text-white hover:bg-white/10 transition">Contact</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobileMenuBtn" aria-label="Open Menu" class="p-2 rounded-md hover:bg-white/10">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-white">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        <!-- Mobile menu -->
+        <div id="mobileMenu" class="md:hidden hidden border-t border-slate-200 bg-white">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-2 grid gap-2 text-sm">
+                <a href="#home" class="block px-2 py-2 rounded hover:bg-slate-100">Home</a>
+                <a href="#about" class="block px-2 py-2 rounded hover:bg-slate-100">About</a>
+                <a href="#trivia" class="block px-2 py-2 rounded hover:bg-slate-100">Trivia</a>
+                <a href="#download" class="block px-2 py-2 rounded hover:bg-slate-100">Download</a>
+                <a href="#contact" class="block px-2 py-2 rounded hover:bg-slate-100">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="home" class="pt-16">
+        <!-- Hero -->
+        <section class="relative isolate overflow-hidden text-white min-h-[calc(100vh-4rem)] flex items-center">
+            <!-- Background image with parallax -->
+            <div id="heroBg" class="absolute inset-0 -z-20 bg-[url('Photos/6b3823b3-45c0-4a65-bc80-0499dbf21016.jpeg')] bg-cover bg-center"></div>
+            <!-- Blue gradient overlay that intensifies on scroll -->
+            <div id="heroOverlay" class="absolute inset-0 -z-10 bg-gradient-to-br from-[#3E4795]/60 via-[#4b56b1]/55 to-[#2f377e]/65"></div>
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid lg:grid-cols-2 gap-12 items-center w-full">
+                <div class="space-y-6 animate-fade-in-up">
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
+                        FCM Transport Services
+                    </h1>
+                    <p class="text-white/90 text-lg max-w-prose">
+                        Reliable citywide buses, shuttles, and charter services.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <a href="#download" class="inline-flex items-center gap-2 rounded-full bg-white text-[#3E4795] hover:text-[#2f377e] hover:bg-slate-50 px-6 py-3.5 font-semibold shadow-sm shadow-blue-900/10 transition">
+                            Download App
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5">
+                                <path fill-rule="evenodd" d="M3 10a1 1 0 011-1h8.586L10.293 6.707a1 1 0 111.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H4a1 1 0 01-1-1z" clip-rule="evenodd" />
+                            </svg>
+                        </a>
+                        <a href="#about" class="inline-flex items-center gap-2 rounded-full bg-[#3E4795]/30 hover:bg-[#3E4795]/40 px-6 py-3.5 font-semibold text-white border border-white/20 transition">
+                            Learn More
+                        </a>
+                    </div>
+                </div>
+                
+            </div>
+
+            <!-- Decorative gradient blur -->
+            <div class="pointer-events-none absolute -top-20 -right-32 h-72 w-72 rounded-full bg-white/20 blur-3xl"></div>
+            <!-- Smooth fade to white at section bottom -->
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 sm:h-28 md:h-32 bg-gradient-to-b from-transparent to-white"></div>
+        </section>
+
+        <!-- Stats Band -->
+        <section class="bg-white border-y border-slate-200/70">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 lg:py-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="rounded-2xl border border-slate-200 p-5 bg-slate-50/50">
+                    <div class="text-3xl font-bold text-slate-900">300+</div>
+                    <div class="text-slate-600">Buses in operation</div>
+                </div>
+                <div class="rounded-2xl border border-slate-200 p-5 bg-slate-50/50">
+                    <div class="text-3xl font-bold text-slate-900">120+</div>
+                    <div class="text-slate-600">Routes served</div>
+                </div>
+                <div class="rounded-2xl border border-slate-200 p-5 bg-slate-50/50">
+                    <div class="text-3xl font-bold text-slate-900">92%</div>
+                    <div class="text-slate-600">On‑time performance</div>
+                </div>
+                <div class="rounded-2xl border border-slate-200 p-5 bg-slate-50/50">
+                    <div class="text-3xl font-bold text-slate-900">250k</div>
+                    <div class="text-slate-600">Monthly rides</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission & Vision -->
+        <section id="mission-vision" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                    <h3 class="text-xl font-semibold text-slate-900">Our Vision</h3>
+                    <p class="text-slate-600 mt-2">
+                        To be the most trusted and modern transport service in Batangas—connecting
+                        communities with reliable, comfortable, and inclusive mobility.
+                    </p>
+                </div>
+                <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                    <h3 class="text-xl font-semibold text-slate-900">Our Mission</h3>
+                    <p class="text-slate-600 mt-2">
+                        Provide safe, efficient, and customer‑focused public transport through well‑maintained
+                        vehicles, trained personnel, and continuous innovation—delivering value to riders and
+                        supporting sustainable growth across Bauan, Lipa, and neighboring areas.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-4 animate-fade-in-up">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">About FCM Transport</h2>
+                    <p class="text-slate-600 leading-relaxed">
+                        FCM Transport Batangas-Bauan-Grand Terminal Corporation (FCM Transport) is proud to serve the people of Batangas with modern and reliable public transportation. In partnership with Hino Batangas, FCM launched its first fleet of 15 Hino Modern Public Utility Vehicles (PUVs) during a grand ceremony at Bauan Plaza Hotel. These vehicles, built in the Philippines, are designed with passenger safety, comfort, and environmental responsibility in mind—featuring ergonomic seating, efficient air-conditioning, and robust safety systems.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed">
+                        With this milestone, FCM fulfills its vision of providing better, more modern transport services for the residents of Bauan and neighboring areas. Supported by the Land Transportation Franchising and Regulatory Board (LTFRB) Region IV and the local government of Batangas, this initiative ensures that commuting between Bauan and Lipa becomes more convenient, opening opportunities for work, business, and leisure.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed">
+                        This partnership with Hino reflects FCM Transport’s dedication to innovation and its mission to provide passengers with safe, sustainable, and world-class mobility solutions.
+                    </p>
+                </div>
+                <div class="lg:pl-10">
+                    <!-- About Slideshow -->
+                    <div class="relative rounded-2xl overflow-hidden shadow-xl ring-1 ring-slate-200 animate-fade-in bg-white">
+                        <img id="aboutSlide" src="Photos/1262665d-13e9-4f67-91a3-89533aa7c666.jpeg" alt="FCM Transport photo" class="block w-full h-[280px] sm:h-[360px] lg:h-[420px] object-cover" />
+                        <!-- Controls -->
+                        <button id="aboutPrev" aria-label="Previous slide" class="absolute left-2 top-1/2 -translate-y-1/2 inline-flex items-center justify-center h-9 w-9 rounded-full bg-white/80 hover:bg-white text-slate-800 shadow transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5"><path fill-rule="evenodd" d="M12.707 15.707a1 1 0 01-1.414 0l-5-5a1 1 0 010-1.414l5-5a1 1 0 111.414 1.414L8.414 10l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd"/></svg>
+                        </button>
+                        <button id="aboutNext" aria-label="Next slide" class="absolute right-2 top-1/2 -translate-y-1/2 inline-flex items-center justify-center h-9 w-9 rounded-full bg-white/80 hover:bg-white text-slate-800 shadow transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5"><path fill-rule="evenodd" d="M7.293 4.293a1 1 0 011.414 0l5 5a1 1 0 010 1.414l-5 5a1 1 0 11-1.414-1.414L11.586 10 7.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+                        </button>
+                        <!-- Indicators -->
+                        <div id="aboutDots" class="absolute bottom-3 inset-x-0 flex items-center justify-center gap-2"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trivia -->
+        <section id="trivia" class="bg-white/60 border-y border-slate-200/70">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">About Our Services</h2>
+                    <p class="text-slate-600 mt-2">Quick facts about the services we provide every day.</p>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Card 1 -->
+                    <article class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-lg transition animate-fade-in-up">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M4 6h16v2H4zm2 4h12v2H6zm-2 4h16v2H4z"/></svg>
+                            </span>
+                            <h3 class="font-semibold text-slate-900">Fleet Size</h3>
+                        </div>
+                        <p class="text-slate-600">Over 300 buses operate across city and suburban corridors.</p>
+                    </article>
+                    <!-- Card 2 -->
+                    <article class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-lg transition animate-fade-in-up [animation-delay:80ms]">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 5h-2v6h6v-2h-4V7z"/></svg>
+                            </span>
+                            <h3 class="font-semibold text-slate-900">Service Hours</h3>
+                        </div>
+                        <p class="text-slate-600">Services run from 4:30 AM to midnight on major lines.</p>
+                    </article>
+                    <!-- Card 3 -->
+                    <article class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-lg transition animate-fade-in-up [animation-delay:160ms]">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-50 text-cyan-600">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M5 3a2 2 0 00-2 2v12l4-2 4 2 4-2 4 2V5a2 2 0 00-2-2H5z"/></svg>
+                            </span>
+                            <h3 class="font-semibold text-slate-900">Safety First</h3>
+                        </div>
+                        <p class="text-slate-600">Certified drivers and regular safety training programs.</p>
+                    </article>
+                    <!-- Card 4 -->
+                    <article class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-lg transition animate-fade-in-up [animation-delay:240ms]">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 text-sky-600">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M12 6l-8 4 8 4 8-4-8-4zm-8 7l8 4 8-4"/></svg>
+                            </span>
+                            <h3 class="font-semibold text-slate-900">Accessibility</h3>
+                        </div>
+                        <p class="text-slate-600">Wheelchair-accessible fleet and priority seating on all lines.</p>
+                    </article>
+                    <!-- Card 5 -->
+                    <article class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-lg transition animate-fade-in-up [animation-delay:320ms]">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M3 7h18v2H3zm2 4h14v2H5zm-2 4h18v2H3z"/></svg>
+                            </span>
+                            <h3 class="font-semibold text-slate-900">Affordable Fares</h3>
+                        </div>
+                        <p class="text-slate-600">Discounts for students, seniors, and frequent riders.</p>
+                    </article>
+                    <!-- Card 6 -->
+                    <article class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-lg transition animate-fade-in-up [animation-delay:400ms]">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M7 7h10v10H7z"/></svg>
+                            </span>
+                            <h3 class="font-semibold text-slate-900">On‑board Amenities</h3>
+                        </div>
+                        <p class="text-slate-600">Air conditioning on major routes and USB charging on select lines.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Download -->
+        <section id="download" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-3">Track FCM Units</h2>
+                    <p class="text-slate-600 mb-6">Scan the QR code or choose your platform to see live bus locations, ETA updates, and route information.</p>
+                    <div class="flex flex-wrap gap-3">
+                        <!-- iOS Button -->
+                        <a href="#" class="inline-flex items-center gap-3 rounded-full bg-slate-900 text-white px-6 py-3.5 shadow-sm hover:shadow-md hover:bg-black transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5">
+                                <path d="M16.365 1.43a4.8 4.8 0 00-3.092 1.62c-.684.79-1.215 2.004-1.002 3.18 1.183.09 2.399-.6 3.109-1.41.69-.79 1.215-1.99.985-3.39zM20.52 17.2c-.6 1.37-.884 1.98-1.65 3.19-1.07 1.67-2.58 3.76-4.45 3.78-1.67.02-2.1-1.1-4.39-1.1-2.28 0-2.77 1.08-4.45 1.11-1.87.03-3.3-1.81-4.38-3.47C-.22 17.64-.9 13.15 1.35 10.28c1.11-1.49 2.84-2.42 4.6-2.45 1.8-.04 3.5 1.2 4.4 1.2.9 0 2.42-1.48 4.09-1.26.7.03 2.66.29 3.93 2.16-.1.06-2.34 1.36-2.31 4.07.03 3.24 2.85 4.32 2.95 4.4z"/>
+                            </svg>
+                            <span class="font-semibold">Download for iOS</span>
+                        </a>
+                        <!-- Android Button -->
+                        <a href="#" class="inline-flex items-center gap-3 rounded-full bg-green-600 text-white px-6 py-3.5 shadow-sm hover:shadow-md hover:bg-green-700 transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5">
+                                <path d="M8.1 3.2l-.9-1.6.9-.6 1 1.7a7.6 7.6 0 013.8 0l1-1.7.9.6-.9 1.6A6.1 6.1 0 0118 8.3H6c.2-2.3 1.7-4.3 4-5.1zM5 9.3h14v8.6a2 2 0 01-2 2h-1v2.2h-2V20H10v2.2H8V20H7a2 2 0 01-2-2V9.3z"/>
+                            </svg>
+                            <span class="font-semibold">Download for Android</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="flex items-center justify-center">
+                    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                        <img
+                            class="h-48 w-48 object-contain"
+                            alt="FCM App QR Code"
+                            src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=https%3A%2F%2Ffcm-transport.example.com"
+                        />
+                        <div class="text-center text-sm text-slate-500 mt-3">Scan to open the live tracker</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-16">
+            <div class="rounded-2xl bg-gradient-to-br from-[#3E4795] to-[#2f377e] text-white p-8 shadow-lg">
+                <div class="grid md:grid-cols-2 gap-6 items-center">
+                    <div>
+                        <h3 class="text-xl font-semibold">Contact Us</h3>
+                        <p class="text-white/90 mt-2">Have questions or feedback? We’d love to hear from you.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-3 md:justify-end">
+                        <a href="mailto:support@fcm-transport.example.com" class="inline-flex items-center gap-2 rounded-full bg-white text-[#3E4795] px-5 py-2.5 font-semibold hover:bg-slate-50 transition">
+                            Email Support
+                        </a>
+                        <a href="#download" class="inline-flex items-center gap-2 rounded-full bg-[#3E4795]/20 text-white px-5 py-2.5 font-semibold ring-1 ring-inset ring-white/30 hover:bg-[#3E4795]/30 transition">
+                            Get the App
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#2a2f6b] text-blue-100">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-left">
+                    <div class="font-semibold">© <span id="year"></span> FCM Transport</div>
+                    <div class="text-sm text-blue-200/80">All rights reserved.</div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <a href="#" aria-label="Twitter" class="p-2 rounded-lg hover:bg-white/10 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M22 5.8c-.7.3-1.4.5-2.2.6.8-.5 1.3-1.2 1.6-2-.7.4-1.5.7-2.3.9A3.8 3.8 0 0015.3 4c-2.1 0-3.8 1.7-3.8 3.9 0 .3 0 .6.1.9-3.2-.2-6-1.8-7.9-4.2-.4.7-.6 1.4-.6 2.2 0 1.4.7 2.7 1.8 3.4-.6 0-1.2-.2-1.7-.5v.1c0 2 1.4 3.6 3.2 4-.3.1-.7.1-1 .1-.2 0-.5 0-.7-.1.5 1.7 2.1 2.9 4.1 3a7.6 7.6 0 01-4.9 1.7c-.3 0-.6 0-.9-.1 1.8 1.1 3.9 1.7 6.2 1.7 7.4 0 11.5-6.4 11.5-11.9v-.5c.8-.6 1.4-1.2 1.9-2z"/></svg>
+                    </a>
+                    <a href="#" aria-label="Facebook" class="p-2 rounded-lg hover:bg-white/10 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M22 12a10 10 0 10-11.6 9.9v-7h-2.4V12h2.4V9.7c0-2.4 1.4-3.7 3.6-3.7 1 0 2 .2 2 .2v2.2h-1.1c-1.1 0-1.5.7-1.5 1.5V12h2.6l-.4 2.9h-2.2v7A10 10 0 0022 12z"/></svg>
+                    </a>
+                    <a href="#" aria-label="Instagram" class="p-2 rounded-lg hover:bg-white/10 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4 1 .4.4.7.9 1 1.4.2.4.4 1 .4 2.2.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-1 1.4-.4.4-.9.7-1.4 1-.4.2-1 .4-2.2.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-1-.4-.4-.7-.9-1-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 1-1.4.4-.4.9-.7 1.4-1 .4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2m0 1.8c-3.1 0-3.5 0-4.7.1-1 0-1.5.2-1.8.3-.5.2-.8.4-1.1.8-.3.3-.6.6-.8 1.1-.1.3-.3.8-.3 1.8-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c0 1 .2 1.5.3 1.8.2.5.4.8.8 1.1.3.3.6.6 1.1.8.3.1.8.3 1.8.3 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1 0 1.5-.2 1.8-.3.5-.2.8-.4 1.1-.8.3-.3.6-.6.8-1.1.1-.3.3-.8.3-1.8.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c0-1-.2-1.5-.3-1.8-.2-.5-.4-.8-.8-1.1-.3-.3-.6-.6-1.1-.8-.3-.1-.8-.3-1.8-.3-1.2-.1-1.6-.1-4.7-.1zM12 6.5A5.5 5.5 0 1112 17.5 5.5 5.5 0 0112 6.5m0 1.8a3.7 3.7 0 100 7.4 3.7 3.7 0 000-7.4M17.7 5.7a1.3 1.3 0 110 2.6 1.3 1.3 0 010-2.6z"/></svg>
+                    </a>
+                    <a href="#" aria-label="LinkedIn" class="p-2 rounded-lg hover:bg-white/10 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M19 0H5C2.2 0 0 2.2 0 5v14c0 2.8 2.2 5 5 5h14c2.8 0 5-2.2 5-5V5c0-2.8-2.2-5-5-5zM7.1 20.5H3.6V9h3.5v11.5zM5.3 7.4c-1.1 0-2-.9-2-2 0-1.1.9-2 2-2s2 .9 2 2c0 1.1-.9 2-2 2zM20.5 20.5h-3.5v-6.1c0-1.5 0-3.4-2.1-3.4-2.1 0-2.4 1.6-2.4 3.3v6.2H9.1V9h3.3v1.6h.1c.5-.9 1.8-1.9 3.7-1.9 4 0 4.7 2.7 4.7 6.2v5.6z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Header shadow on scroll
+        const header = document.getElementById('siteHeader');
+        const brandText = document.getElementById('brandText');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const setHeaderAppearance = () => {
+            const threshold = 80;
+            if (window.scrollY > threshold) {
+                header.className = 'fixed top-0 inset-x-0 z-50 backdrop-blur bg-white/80 border-b border-slate-200 shadow transition-all';
+                brandText.className = 'text-slate-800 font-semibold';
+                navLinks.forEach(el => el.className = 'nav-link px-3 py-2 rounded-full text-slate-700 hover:text-[#3E4795] hover:bg-[#3E4795]/10 transition');
+            } else {
+                header.className = 'fixed top-0 inset-x-0 z-50 backdrop-blur bg-white/60 border-b border-slate-200/80 transition-all';
+                brandText.className = 'text-slate-800 font-semibold';
+                navLinks.forEach(el => el.className = 'nav-link px-3 py-2 rounded-full text-slate-700 hover:text-[#3E4795] hover:bg-[#3E4795]/10 transition');
+            }
+        };
+        setHeaderAppearance();
+        window.addEventListener('scroll', setHeaderAppearance, { passive: true });
+
+        // Simple About slideshow
+        const slidePaths = [
+            'Photos/1262665d-13e9-4f67-91a3-89533aa7c666.jpeg',
+            'Photos/12f5b642-1688-4c95-a65c-89a6387f8ee1.jpeg',
+            'Photos/48bf17a9-fd46-4987-883a-0532c49ea93d.jpeg',
+            'Photos/4c56c779-fe42-4ec3-8080-fe006e90e279.jpeg',
+            'Photos/4e2b05b7-b0f4-475b-9771-a4349386c2a1.jpeg',
+            'Photos/6b3823b3-45c0-4a65-bc80-0499dbf21016.jpeg',
+            'Photos/715eecb1-21b9-4c78-90bc-be77e359d0dd.jpeg',
+            'Photos/7f2bfa67-95ba-46c8-b165-cda7ae849e82.jpeg',
+            'Photos/7ffac65b-ccca-4aab-99fc-61d8a516a582.jpeg',
+            'Photos/83f847df-b95b-42ab-958d-e8491c716001.jpeg',
+            'Photos/845fdcca-6c0b-4e16-ab41-88f82abdfdb7.jpeg',
+            'Photos/a80d61be-5b07-409c-975e-90201bffe9e5.jpeg',
+            'Photos/ab88f1c0-6f40-4e54-b792-dc7ac5ff0e0c.jpeg',
+            'Photos/ba54e958-dd45-4ea1-8b18-6bef29f26442.jpeg',
+            'Photos/bce2ea3e-9841-435a-ac80-bc040add7030.jpeg',
+            'Photos/c06b061b-38e2-45e3-858e-3e9b864c5b13.jpeg',
+            'Photos/d0cf9e12-8229-4e95-a8d9-e3db4c0fc9c1.jpeg',
+            'Photos/de1ddb0f-1d97-43d3-82b0-fe2fcc12d68d.jpeg',
+            'Photos/e471f7dd-24e5-4818-ac7a-f8231ee615ba.jpeg',
+            'Photos/ef09bd36-a658-424a-bf73-a26aa5e358f6.jpeg'
+        ];
+        const slideImg = document.getElementById('aboutSlide');
+        const prevBtn = document.getElementById('aboutPrev');
+        const nextBtn = document.getElementById('aboutNext');
+        const dots = document.getElementById('aboutDots');
+        let slideIndex = 0;
+        let slideTimer;
+
+        function renderDots() {
+            dots.innerHTML = '';
+            slidePaths.forEach((_, i) => {
+                const dot = document.createElement('button');
+                dot.className = 'h-2.5 w-2.5 rounded-full ' + (i === slideIndex ? 'bg-white' : 'bg-white/60 hover:bg-white');
+                dot.addEventListener('click', () => { goTo(i); });
+                dots.appendChild(dot);
+            });
+        }
+
+        function goTo(i) {
+            slideIndex = (i + slidePaths.length) % slidePaths.length;
+            slideImg.src = slidePaths[slideIndex];
+            renderDots();
+            restartTimer();
+        }
+
+        function next() { goTo(slideIndex + 1); }
+        function prev() { goTo(slideIndex - 1); }
+
+        function restartTimer() {
+            if (slideTimer) clearInterval(slideTimer);
+            slideTimer = setInterval(next, 5000);
+        }
+
+        if (slideImg && prevBtn && nextBtn && dots) {
+            renderDots();
+            restartTimer();
+            nextBtn.addEventListener('click', next);
+            prevBtn.addEventListener('click', prev);
+
+            // Basic swipe support
+            let touchStartX = 0;
+            slideImg.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+            slideImg.addEventListener('touchend', (e) => {
+                const delta = e.changedTouches[0].clientX - touchStartX;
+                if (Math.abs(delta) > 40) { delta < 0 ? next() : prev(); }
+            }, { passive: true });
+        }
+
+        // Hero gradient intensity on scroll
+        const overlay = document.getElementById('heroOverlay');
+        if (overlay) {
+            const updateOverlay = () => {
+                const max = 300; // px to reach full intensity
+                const y = Math.min(window.scrollY, max);
+                const ratio = y / max; // 0..1
+                overlay.style.backgroundImage = `linear-gradient(135deg, rgba(62,71,149,${0.6 + 0.2*ratio}) 0%, rgba(75,86,177,${0.55 + 0.2*ratio}) 50%, rgba(47,55,126,${0.65 + 0.2*ratio}) 100%)`;
+            };
+            updateOverlay();
+            window.addEventListener('scroll', updateOverlay, { passive: true });
+        }
+    </script>
+</body>
+</html>
+
+
